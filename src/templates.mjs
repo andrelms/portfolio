@@ -320,6 +320,8 @@ export function layout({
   noindex = false,
   css,
   jsFile,
+  home3dFile,
+  home = false,
   preloadPortrait = false,
 }) {
   const url = abs(path);
@@ -376,7 +378,8 @@ ${preloadPortrait ? '<link rel="preload" as="image" href="/assets/img/andre-hero
 <script src="/assets/vendor/ScrollTrigger.min.js" defer></script>
 <script src="/assets/vendor/SplitText.min.js" defer></script>
 <script src="/assets/vendor/lenis.min.js" defer></script>
-<script src="/assets/${jsFile}" defer></script>
+<script src="/assets/${jsFile}" defer></script>${home ? `
+<script src="/assets/${home3dFile}" defer></script>` : ''}
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>
 </head>
 <body>

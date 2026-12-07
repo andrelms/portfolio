@@ -164,7 +164,7 @@
   // Entradas: sobe 48px com fade, em sequência
   const topRises = d.querySelectorAll('.page-hero [data-rise]');
   if (topRises.length) gsap.to(topRises, { opacity: 1, y: 0, duration: 1, ease: EASE_IN, stagger: 0.09, delay: 0.35 });
-  const risers = [...d.querySelectorAll('[data-rise], .reveal')].filter((el) => !el.closest('.h-hero') && !el.closest('.page-hero'));
+  const risers = [...d.querySelectorAll('[data-rise], .reveal')].filter((el) => !el.closest('.h-hero') && !el.closest('.c-hero') && !el.closest('.page-hero'));
   ScrollTrigger.batch(risers, {
     start: 'top 90%',
     once: true,

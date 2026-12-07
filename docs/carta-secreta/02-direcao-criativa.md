@@ -140,3 +140,29 @@ Observação: os vídeos de 540/960 px de largura ficam um pouco suaves em tela 
 ## 2.5 Wireframe
 
 `docs/carta-secreta/wireframe.html`: blocos cinza com os textos reais e o nome de cada asset.
+
+---
+
+## Revisão 2: o passeio (home imersiva)
+
+Pedido: menos parecido com o site antigo, com interação 3D, tipografia cinética e um passeio do começo ao fim.
+
+**Conceito:** uma nuvem de ~14 mil partículas (WebGL puro, 6,5 mil no celular) que fica fixa atrás da página e muda de forma a cada capítulo, contando a história do dado até a decisão:
+
+| Capítulo | Forma | Mensagem |
+|---|---|---|
+| Início | cubo da marca (segue o mouse) | dados que viram decisão |
+| Ruído | caos + letreiro de nomes de arquivo | todo dado começa bagunçado |
+| Ordem | camadas bronze/prata/ouro | engenharia de dados |
+| Clareza | barras 3D | Power BI e migração Qlik |
+| Velocidade | rede neural | IA, automação, treinamento |
+| Provas | número "1,5 bi" desenhado em pontos | resultados |
+| Cases | anel/galáxia ao fundo | projetos |
+| Método / FAQ | poeira suave | menos ruído para leitura |
+| Quem | retrato do André feito de pontos | o rosto por trás |
+| Conversa | se dissolve no giro 360° do escritório | CTA |
+
+- **Tipografia cinética:** no título principal, cada letra muda o peso e a suavidade da Fraunces conforme a distância do cursor. Os títulos dos capítulos entram letra a letra, e o letreiro do capítulo Ruído anda com o scroll.
+- **Navegação:** um trilho lateral numerado mostra em que capítulo a pessoa está. Também há cursor próprio e botões magnéticos.
+- **Acessibilidade:** com movimento reduzido, ou sem WebGL, o canvas não aparece e todo o conteúdo continua legível e estático.
+- **Código:** `src/assets/home3d.js`.

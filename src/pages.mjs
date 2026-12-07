@@ -97,23 +97,31 @@ export function homePage({ posts }) {
     'Consultoria de dados em Porto Alegre: Power BI, Databricks, Microsoft Fabric, migração Qlik → Power BI e IA generativa. 15+ anos de experiência.';
   const featuredCases = ['infinilabs-dell-lakehouse', 'dufrio-supply-chain', 'eichenberg-lobato-honorarios'].map((s) => caseBySlug[s]);
   const clients = ['Dell Technologies (parceria)', 'Unimed Porto Alegre', 'Sistema FIERGS', 'Refrigeração Dufrio', 'Futuro Previdência', 'Eichenberg &amp; Lobato'];
-  const fallFrames = 80;
   const turnFrames = 88;
   const pad = (n) => String(n).padStart(3, '0');
+  const svc = (slug) => serviceBySlug[slug];
+  const svcLink = (slug) => `<a class="chapter-link" href="/servicos/${slug}/">${esc(svc(slug).name)} ${icon('arrow')}</a>`;
+  const chapters = ['Início', 'Ruído', 'Ordem', 'Clareza', 'Velocidade', 'Provas', 'Cases', 'Método', 'Quem', 'Conversa'];
 
   const body = `
-<div class="home">
+<div class="home journey">
+<canvas class="gl" id="gl" aria-hidden="true"></canvas>
+<div class="preloader" aria-hidden="true">
+  <span class="preloader-label">Organizando <b>14.000</b> pontos de dados</span>
+  <span class="preloader-count">0</span>
+</div>
+<nav class="rail" aria-hidden="true"><ol>${chapters.map((c, i) => `<li><span>${String(i).padStart(2, '0')}</span><em>${c}</em></li>`).join('')}</ol></nav>
 
-<!-- CENA 1 — Com nome e rosto -->
-<section class="scene h-hero" data-theme="paper" aria-labelledby="hero-title">
-  <div class="container h-hero-grid">
-    <div>
+<!-- 00 · INÍCIO — o cubo da marca, feito de pontos de dados, reage ao mouse -->
+<section class="chapter c-hero" data-form="cube" data-side="right" aria-labelledby="hero-title">
+  <div class="container">
+    <div class="chapter-copy">
       <span class="eyebrow" data-rise>Consultoria em Power BI, dados e IA · Porto Alegre</span>
-      <h1 id="hero-title" data-split>Consultoria de dados e IA com <em>nome, rosto e telefone.</em></h1>
-      <p class="lead" data-rise>Sou o André. Há mais de 15 anos transformo números confusos em decisões claras para diretorias de saúde, jurídico, varejo e indústria, com Power BI, engenharia de dados e IA.</p>
+      <h1 id="hero-title" class="kinetic">Dados que viram <em>decisão.</em></h1>
+      <p class="lead" data-rise>Sou o André. Há mais de 15 anos pego dados espalhados em planilhas, ERPs e sistemas antigos e transformo em decisões claras para diretorias de saúde, jurídico, varejo e indústria.</p>
       <div class="cta-row" data-rise>
         <a class="btn btn-primary" href="${waLink()}" target="_blank" rel="noopener">${brand('whatsapp')}Agendar conversa de 30 min</a>
-        <a class="btn btn-ghost" href="/cases/">Ver cases ${icon('arrow')}</a>
+        <a class="btn btn-ghost" href="#ruido">Fazer o passeio ${icon('arrow')}</a>
       </div>
       <ul class="h-hero-meta" data-rise>
         <li>${icon('pin')}Porto Alegre · RS</li>
@@ -121,81 +129,97 @@ export function homePage({ posts }) {
         <li>${icon('shield')}CNPJ ${site.cnpj}</li>
       </ul>
     </div>
-    <figure class="h-hero-media" style="margin:0">
-      <div class="h-hero-frame">${heroVideo()}</div>
-      <figcaption class="h-hero-caption" data-rise><strong>André Machado</strong><span>Ciência de Dados e IA · PUCRS</span></figcaption>
-    </figure>
+  </div>
+  <p class="gl-hint" aria-hidden="true">Mexa o cursor: o cubo da marca é feito de pontos de dados.</p>
+  <div class="scroll-cue" aria-hidden="true"><span></span>role</div>
+</section>
+
+<!-- 01 · RUÍDO — os pontos se espalham: dado bruto, sem forma -->
+<section class="chapter c-noise" id="ruido" data-form="chaos" data-side="center" aria-labelledby="ruido-title">
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-row" data-dir="-1">planilha_final_v3.xlsx — exportação manual — número que não bate — planilha_final_v3.xlsx — exportação manual —</div>
+    <div class="ticker-row ticker-fill" data-dir="1">ERP — CSV — e-mail com anexo — cada área com a sua verdade — ERP — CSV — e-mail com anexo —</div>
+  </div>
+  <div class="container">
+    <div class="chapter-copy chapter-center">
+      <span class="eyebrow" data-rise>O ponto de partida</span>
+      <h2 id="ruido-title" data-chars>Antes de virar decisão, todo dado é <em>ruído.</em></h2>
+      <ul class="noise-list" data-rise>
+        <li>Cada área com a sua planilha</li>
+        <li>Painel que demora minutos para abrir</li>
+        <li>Reunião que vira debate de número</li>
+      </ul>
+    </div>
   </div>
 </section>
 
-<!-- CENA 2 — Queda livre -->
-<section class="scene s-fall on-navy" data-theme="navy" aria-labelledby="fall-title">
-  <div class="seq-pin" data-seq="fall">
-    <div class="fall-copy">
-      <span class="eyebrow">O problema</span>
-      <h2 id="fall-title" data-split>Sem dados confiáveis, gestão é <span class="serif">queda livre.</span></h2>
-      <ol class="fall-lines">
-        <li data-fall="0.12"><span>i.</span>Cada área com a sua planilha.</li>
-        <li data-fall="0.32"><span>ii.</span>Painel que demora minutos para abrir.</li>
-        <li data-fall="0.52"><span>iii.</span>Reunião que vira debate de número.</li>
+<!-- 02 · ORDEM — os pontos assentam em três camadas: bronze, prata, ouro -->
+<section class="chapter" data-form="layers" data-side="right" aria-labelledby="ordem-title">
+  <div class="container">
+    <div class="chapter-copy">
+      <span class="eyebrow" data-rise>01 · Engenharia de dados</span>
+      <h2 id="ordem-title" data-chars>Primeiro, ordem: <em>bronze, prata, ouro.</em></h2>
+      <p class="lead" data-rise>Junto as fontes (SAP, Oracle, SQL Server, SharePoint, planilhas) numa base única, no Databricks ou no Microsoft Fabric. O dado chega bruto, é limpo, ganha regra de negócio e fica pronto para BI e IA.</p>
+      <ol class="layer-legend" data-rise>
+        <li><i class="l-bronze"></i><b>Bronze</b> o dado como chegou, guardado com histórico</li>
+        <li><i class="l-silver"></i><b>Prata</b> limpo, padronizado e conferido</li>
+        <li><i class="l-gold"></i><b>Ouro</b> indicadores prontos para decidir</li>
       </ol>
-      <p class="fall-land" data-fall="0.8">Eu cuido da base para você <strong>decidir com os pés no chão.</strong></p>
-    </div>
-    <div class="fall-media">
-      <img class="seq-poster" src="/assets/frames/salto/f${pad(fallFrames)}.webp" width="432" height="768" alt="André Machado de terno, depois do salto, já sentado à mesa com o notebook" loading="lazy" decoding="async">
-      <canvas class="seq-canvas" data-frames="/assets/frames/salto/f" data-count="${fallFrames}" data-fit="cover" aria-hidden="true"></canvas>
+      <div data-rise>${svcLink('engenharia-de-dados')}</div>
     </div>
   </div>
 </section>
 
-<!-- CENA 3 — O que eu faço -->
-<section class="scene section" id="servicos" data-theme="paper" aria-labelledby="servicos-title">
+<!-- 03 · CLAREZA — as camadas sobem como barras de um painel -->
+<section class="chapter" data-form="bars" data-side="left" aria-labelledby="clareza-title">
   <div class="container">
-    <div class="section-head">
-      <span class="eyebrow" data-rise>O que eu faço</span>
-      <h2 id="servicos-title" data-split>O que eu faço, <span class="serif">em português claro.</span></h2>
+    <div class="chapter-copy chapter-right">
+      <span class="eyebrow" data-rise>02 · Power BI e migração Qlik</span>
+      <h2 id="clareza-title" data-chars>Depois, clareza: <em>painéis que a diretoria usa.</em></h2>
+      <p class="lead" data-rise>Modelagem que aguenta crescer, DAX documentado, números que batem entre as áreas e atualização automática. Se o seu painel está no Qlik, a troca acontece sprint a sprint, sem parar a operação.</p>
+      <div class="chapter-links" data-rise>${svcLink('consultoria-power-bi')}${svcLink('migracao-qlik-para-power-bi')}</div>
     </div>
-    <ol class="svc-list">
-      ${services
-        .map(
-          (s, i) => `<li class="svc-item" data-rise>
-        <span class="svc-num">${String(i + 1).padStart(2, '0')}</span>
-        <h3><a href="/servicos/${s.slug}/">${esc(s.name)}</a></h3>
-        <p>${esc(s.short)}</p>
-        <span class="svc-go" aria-hidden="true">${icon('arrow')}</span>
-      </li>`
-        )
-        .join('')}
-    </ol>
   </div>
 </section>
 
-<!-- CENA 4 — Provas -->
-<section class="scene section s-proof on-navy" data-theme="navy" aria-labelledby="numeros-title">
+<!-- 04 · VELOCIDADE — os pontos se conectam numa rede neural -->
+<section class="chapter" data-form="network" data-side="right" aria-labelledby="ia-title">
   <div class="container">
-    <div class="section-head">
+    <div class="chapter-copy">
+      <span class="eyebrow" data-rise>03 · IA, automação e treinamento</span>
+      <h2 id="ia-title" data-chars>Então, velocidade: <em>IA no fluxo real.</em></h2>
+      <p class="lead" data-rise>Agentes e chatbots que leem documentos, automações em Python que devolvem horas por semana ao time, e treinamento para a sua equipe seguir sozinha, com segurança e LGPD.</p>
+      <div class="chapter-links" data-rise>${svcLink('inteligencia-artificial-para-empresas')}${svcLink('automacao-de-processos-python')}${svcLink('treinamento-power-bi-in-company')}</div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 · PROVAS — os pontos escrevem o número -->
+<section class="chapter c-proof" data-form="number" data-side="center" data-anchor=".proof-gap" aria-labelledby="numeros-title">
+  <div class="container">
+    <div class="proof-head">
       <span class="eyebrow" data-rise>Provas</span>
-      <h2 id="numeros-title" data-split>Números de quem já fez <span class="serif">em produção.</span></h2>
+      <h2 id="numeros-title" data-chars>Números de quem já fez <em>em produção.</em></h2>
     </div>
+    <div class="proof-gap" aria-hidden="true"></div>
     <div class="stats">
-      <div class="stat" data-rise><b data-count="15" data-suffix="+">15+</b><span>anos de carreira entre negócio, BI e engenharia de dados</span></div>
-      <div class="stat" data-rise><b data-count="1.5" data-prefix="~" data-suffix=" bi" data-decimals="1">~1,5 bi</b><span>de linhas migradas para Lakehouse Bronze/Silver/Gold</span></div>
-      <div class="stat" data-rise><b data-count="10" data-prefix="+" data-suffix=" mil">+10 mil</b><span>processos jurídicos identificados para recuperar honorários</span></div>
-      <div class="stat" data-rise><b data-count="7">7</b><span>setores: saúde, finanças, jurídico, varejo, indústria, educação e tecnologia</span></div>
+      <div class="stat" data-rise><b data-count="15" data-suffix="+">15+</b><span>anos entre negócio, BI e engenharia de dados</span></div>
+      <div class="stat" data-rise><b data-count="1.5" data-prefix="~" data-suffix=" bi" data-decimals="1">~1,5 bi</b><span>de linhas migradas para Lakehouse</span></div>
+      <div class="stat" data-rise><b data-count="10" data-prefix="+" data-suffix=" mil">+10 mil</b><span>processos identificados para recuperar honorários</span></div>
+      <div class="stat" data-rise><b data-count="7">7</b><span>setores, de saúde a indústria</span></div>
     </div>
   </div>
-  <div class="container"><p class="marquee-label" style="margin-top:clamp(56px,7vw,96px)">Experiência em projetos com</p></div>
-  <div class="marquee" style="margin-top:0" aria-label="Clientes: ${clients.join(', ')}">
+  <div class="marquee" aria-label="Clientes: ${clients.join(', ')}">
     <div class="marquee-track" aria-hidden="true">${[...clients, ...clients].map((c) => `<span>${c}</span>`).join('')}</div>
   </div>
 </section>
 
-<!-- CENA 5 — Cases -->
-<section class="scene section hcases" data-theme="paper2" aria-labelledby="cases-title">
+<!-- 06 · CASES — os pontos giram como uma galáxia atrás dos projetos -->
+<section class="chapter c-cases hcases" data-form="ring" data-side="center" data-dim="0.55" aria-labelledby="cases-title">
   <div class="container">
     <div class="section-head">
       <span class="eyebrow" data-rise>Cases</span>
-      <h2 id="cases-title" data-split>Projetos com impacto <span class="serif">que dá para medir.</span></h2>
+      <h2 id="cases-title" data-chars>Projetos com impacto <em>que dá para medir.</em></h2>
     </div>
   </div>
   <div class="hcases-viewport">
@@ -220,12 +244,12 @@ export function homePage({ posts }) {
   </div>
 </section>
 
-<!-- CENA 6 — Sob medida -->
-<section class="scene section" data-theme="paper" aria-labelledby="processo-title">
+<!-- 07 · MÉTODO -->
+<section class="chapter c-method" data-form="dust" data-side="center" data-dim="0.4" aria-labelledby="processo-title">
   <div class="container">
     <div class="section-head">
       <span class="eyebrow" data-rise>Como eu trabalho</span>
-      <h2 id="processo-title" data-split>Ajustado ao seu negócio, <span class="serif">sem caixa-preta.</span></h2>
+      <h2 id="processo-title" data-chars>Ajustado ao seu negócio, <em>sem caixa-preta.</em></h2>
     </div>
     <div class="method-grid">
       <div class="method-media">
@@ -241,40 +265,37 @@ export function homePage({ posts }) {
   </div>
 </section>
 
-<!-- CENA 7 — Prazer, André -->
-<section class="scene section" data-theme="paper2" aria-labelledby="sobre-title">
-  <div class="container about-grid">
-    <div>
+<!-- 08 · QUEM — os pontos desenham o rosto do André (amostrados da foto real) -->
+<section class="chapter" data-form="portrait" data-side="right" aria-labelledby="sobre-title">
+  <div class="container">
+    <div class="chapter-copy">
       <span class="eyebrow" data-rise>Quem conduz os projetos</span>
-      <h2 id="sobre-title" data-split style="font-size:var(--fs-h2)">Prazer, sou o André. <span class="serif">Respondo pelo número.</span></h2>
-      <p class="lead" data-rise>Comecei no comercial e no financeiro, passei por BI no varejo, na saúde, no jurídico e na indústria, e hoje lidero projetos de engenharia de dados e IA. Falo a língua da diretoria e a do time técnico, e traduzo uma na outra.</p>
+      <h2 id="sobre-title" data-chars>Por trás dos pontos, <em>um rosto.</em></h2>
+      <p class="lead" data-rise>Comecei no comercial e no financeiro, passei por BI no varejo, na saúde, no jurídico e na indústria, e hoje lidero projetos de engenharia de dados e IA. Falo a língua da diretoria e a do time técnico.</p>
       <ul class="checklist" data-rise>
         <li>${icon('check')}Especialista em Ciência de Dados e IA pela PUCRS e bacharel em Administração</li>
         <li>${icon('check')}Databricks, Microsoft Fabric, Power BI, Azure e Google Cloud em produção</li>
-        <li>${icon('check')}Ambientes regulados: saúde, financeiro (BACEN) e dados sensíveis (LGPD)</li>
+        <li>${icon('check')}Ambientes regulados: saúde, financeiro (BACEN) e LGPD</li>
       </ul>
       <a class="btn btn-ghost" href="/sobre/" data-rise>Conhecer minha trajetória ${icon('arrow')}</a>
-    </div>
-    <div class="about-media">
-      <div class="about-portrait" data-zoom>${portrait({ sizes: '(max-width: 920px) 90vw, 520px' })}</div>
-      <div class="about-seal" data-rise>${brandEmbroidery({ sizes: '260px' })}</div>
+      <figure class="who-photo" data-rise>${portrait({ sizes: '120px', alt: 'André Machado, consultor de dados e IA' })}<figcaption>A foto que os pontos desenham.</figcaption></figure>
     </div>
   </div>
 </section>
 
-<!-- CENA 8 — Dúvidas -->
-<section class="scene section" data-theme="paper" aria-labelledby="faq-title">
+<!-- 09 · DÚVIDAS -->
+<section class="chapter c-faq" data-form="dust" data-side="center" data-dim="0.3" aria-labelledby="faq-title">
   <div class="container">
     <div class="section-head center">
       <span class="eyebrow" data-rise>Dúvidas frequentes</span>
-      <h2 id="faq-title" data-split>Antes de a gente <span class="serif">conversar.</span></h2>
+      <h2 id="faq-title" data-chars>Antes de a gente <em>conversar.</em></h2>
     </div>
     ${faqHtml(homeFaq, 'center')}
   </div>
 </section>
 
-<!-- CENA 9 — Protagonista: ele se vira para você -->
-<section class="scene s-turn on-navy" id="conversar" data-theme="navy" aria-labelledby="turn-title">
+<!-- 10 · CONVERSA — ele se vira para você -->
+<section class="scene s-turn on-navy" id="conversar" data-form="dust" data-dim="0" aria-labelledby="turn-title">
   <div class="seq-pin" data-seq="turn">
     <img class="seq-poster" src="/assets/frames/escritorio-360/f${pad(turnFrames)}.webp" width="960" height="540" alt="André Machado no escritório, olhando para quem visita o site" loading="lazy" decoding="async" style="object-position:62% center">
     <canvas class="seq-canvas" data-frames="/assets/frames/escritorio-360/f" data-count="${turnFrames}" data-fit="turn" aria-hidden="true"></canvas>
@@ -297,11 +318,11 @@ export function homePage({ posts }) {
     </div>
   </div>
 </section>
-
+<div class="cursor" aria-hidden="true"></div>
 </div>`;
 
   return {
-    path, title, description, body, preloadPortrait: true, priority: 1.0, changefreq: 'weekly', home: true,
+    path, title, description, body, preloadPortrait: false, priority: 1.0, changefreq: 'weekly', home: true,
     graph: [webPage(path, title, description, 'WebPage', { primaryImageOfPage: abs('/og/default.png') }), faqLd(homeFaq, abs(path))],
   };
 }

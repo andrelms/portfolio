@@ -1,8 +1,8 @@
 /* André Machado Consultoria — Design System "humano · próximo · sério" (Carta Secreta)
    Papel quente do escritório + azul do terno + vinho do cubo bordado.
    Fraunces (títulos) + Hanken Grotesk (texto). Inline-minificado no build. */
-@font-face{font-family:Fraunces;font-style:normal;font-weight:300 800;font-display:swap;src:url(/assets/fonts/fraunces.woff2) format("woff2")}
-@font-face{font-family:Fraunces;font-style:italic;font-weight:300 800;font-display:swap;src:url(/assets/fonts/fraunces-italic.woff2) format("woff2")}
+@font-face{font-family:Fraunces;font-style:normal;font-weight:100 900;font-display:swap;src:url(/assets/fonts/fraunces.woff2) format("woff2")}
+@font-face{font-family:Fraunces;font-style:italic;font-weight:100 900;font-display:swap;src:url(/assets/fonts/fraunces-italic.woff2) format("woff2")}
 @font-face{font-family:"Hanken Grotesk";font-style:normal;font-weight:300 800;font-display:swap;src:url(/assets/fonts/hanken-grotesk.woff2) format("woff2")}
 @font-face{font-family:"Fraunces Fallback";src:local("Georgia");size-adjust:104%;ascent-override:92%;descent-override:24%}
 @font-face{font-family:"Hanken Fallback";src:local("Arial");size-adjust:98%;ascent-override:96%;descent-override:26%}
@@ -498,3 +498,123 @@ ul{padding-left:1.2em}
 html:not(.motion) .s-fall .seq-pin{height:auto;min-height:100vh;padding-block:96px}
 html:not(.motion) .s-turn .seq-pin{height:auto;min-height:100vh}
 html:not(.motion) .s-turn .turn-copy{position:relative;min-height:100vh;padding-block:112px}
+
+/* =====================================================================
+   PASSEIO 3D (Home) — partículas atravessam o site; capítulos por cima
+   ===================================================================== */
+.journey{position:relative}
+.gl{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none;display:none}
+.has-gl .gl{display:block}
+.journey .chapter,.journey .s-turn{position:relative;z-index:1}
+.chapter{min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:clamp(96px,12vh,160px) 0}
+.chapter>.container{width:100%}
+.chapter-copy{max-width:min(560px,46vw)}
+.chapter-right{margin-left:auto}
+.chapter-center{max-width:820px;margin:0 auto;text-align:center}
+.chapter-center .eyebrow{justify-content:center}
+.chapter h2{font-size:var(--fs-h2)}
+.chapter h2 em,.c-hero h1 em{font-style:italic;font-weight:400;color:var(--wine)}
+.chapter .lead{margin-bottom:28px}
+.chapter-links{display:flex;flex-direction:column;gap:2px}
+.chapter-link{display:inline-flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;border-top:1px solid var(--line-2);color:var(--ink);text-decoration:none;font:500 1.2rem/1.2 var(--display);max-width:420px;transition:color .3s,padding .5s var(--ease-in)}
+.chapter-link:last-child{border-bottom:1px solid var(--line-2)}
+.chapter-link svg{width:18px;height:18px;color:var(--wine);transition:transform .5s var(--ease-in)}
+.chapter-link:hover{color:var(--wine);padding-left:10px}
+.chapter-link:hover svg{transform:translateX(6px)}
+.motion .kinetic,.motion [data-chars]{visibility:hidden}
+
+/* Início */
+.c-hero{min-height:100vh;min-height:100svh;padding-top:clamp(40px,8vh,96px)}
+.c-hero .chapter-copy{max-width:min(720px,54vw)}
+.kinetic{font-size:clamp(3.4rem,9vw,9.6rem);line-height:.92;letter-spacing:-.04em;margin-bottom:.32em;font-variation-settings:"wght" 380,"SOFT" 50}
+.kword{white-space:nowrap}
+.kchar{display:inline-block;will-change:transform,font-variation-settings}
+.gl-hint{position:absolute;right:var(--pad);bottom:clamp(28px,5vh,56px);margin:0;max-width:240px;font-size:.84rem;color:var(--ink-3);text-align:right;display:none}
+.has-gl .gl-hint{display:block}
+.scroll-cue{position:absolute;left:50%;bottom:clamp(20px,4vh,40px);transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-3)}
+.scroll-cue span{width:1px;height:48px;background:linear-gradient(var(--wine),transparent);animation:cue 2.2s var(--ease-move) infinite;transform-origin:top}
+@keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+
+/* Ruído: tipografia gigante atravessando a tela */
+.c-noise{flex-direction:column;justify-content:center;gap:clamp(32px,6vh,72px);overflow:hidden}
+.ticker{width:100%;pointer-events:none;user-select:none}
+.ticker-row{white-space:nowrap;font:italic 300 clamp(3.6rem,11vw,11rem)/1.02 var(--display);letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1px rgba(24,32,44,.38);will-change:transform}
+.ticker-fill{color:rgba(24,32,44,.08);-webkit-text-stroke:0;font-style:normal;font-weight:500}
+.noise-list{list-style:none;padding:0;margin:28px auto 0;display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.noise-list li{padding:10px 18px;border:1px solid var(--line-2);border-radius:999px;background:rgba(244,239,231,.82);font-size:.98rem}
+
+/* Ordem: legenda das camadas */
+.layer-legend{list-style:none;padding:0;margin:0 0 28px;display:grid;gap:12px}
+.layer-legend li{display:grid;grid-template-columns:14px 64px 1fr;gap:12px;align-items:baseline;color:var(--ink-2)}
+.layer-legend i{width:12px;height:12px;border-radius:50%;align-self:center}
+.layer-legend b{font-family:var(--display);font-weight:500;color:var(--ink)}
+.l-bronze{background:#9c6a3e}.l-silver{background:#8f959e}.l-gold{background:#b08a32}
+
+/* Provas: o número em partículas fica no meio */
+.c-proof{flex-direction:column;align-items:stretch;justify-content:center}
+.proof-head{text-align:center;max-width:860px;margin:0 auto}
+.proof-head .eyebrow{justify-content:center}
+.proof-gap{height:clamp(200px,34vh,360px)}
+.has-gl .c-proof .stats{background:rgba(244,239,231,.6)}
+.c-proof .marquee{border-color:var(--line-2)}
+.c-proof .marquee-track span{color:var(--ink)}
+.c-proof .marquee-track span::after{background:var(--wine)}
+html:not(.has-gl) .proof-gap{height:24px}
+
+/* Cases e método por cima das partículas */
+.c-cases{display:block}
+.c-cases .hcase{background:rgba(244,239,231,.94);box-shadow:0 1px 0 var(--line)}
+.c-method{display:block}
+.c-faq{display:block}
+.c-faq .faq{background:rgba(244,239,231,.7)}
+
+/* Quem: a foto real que os pontos desenham */
+.who-photo{display:flex;align-items:center;gap:14px;margin:36px 0 0}
+.who-photo picture,.who-photo img{width:64px;height:76px;object-fit:cover;object-position:center top}
+.who-photo figcaption{font-size:.86rem;color:var(--ink-3)}
+
+/* Trilho do passeio */
+.rail{position:fixed;right:22px;top:50%;transform:translateY(-50%);z-index:40;display:none}
+.has-gl .rail{display:block}
+.rail ol{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.rail li{display:flex;align-items:center;justify-content:flex-end;gap:10px;font-size:.7rem;letter-spacing:.14em;color:var(--ink-3);transition:color .4s}
+.rail li span{font-variant-numeric:tabular-nums}
+.rail li::after{content:"";width:14px;height:1px;background:currentColor;transition:width .5s var(--ease-in)}
+.rail li em{font-style:normal;text-transform:uppercase;opacity:0;transform:translateX(8px);transition:opacity .4s,transform .5s var(--ease-in)}
+.rail li.on{color:var(--wine)}
+.rail li.on::after{width:34px}
+.rail li.on em{opacity:1;transform:none}
+
+/* Preloader */
+.preloader{position:fixed;inset:0;z-index:150;background:var(--navy-2);color:var(--navy-ink);display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding:var(--pad)}
+html:not(.motion) .preloader{display:none}
+.preloader-label{font-size:.9rem;letter-spacing:.06em;color:var(--navy-muted);padding-bottom:2vw}
+.preloader-label b{color:#fff;font-weight:600}
+.preloader-count{font:300 clamp(6rem,22vw,20rem)/.8 var(--display);letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+
+/* Cursor próprio */
+.cursor{position:fixed;left:0;top:0;z-index:260;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--wine);pointer-events:none;mix-blend-mode:multiply;transition:width .35s var(--ease-in),height .35s var(--ease-in),margin .35s var(--ease-in),background .35s;display:none}
+.has-cursor .cursor{display:block}
+.cursor.is-link{width:64px;height:64px;margin:-32px 0 0 -32px;background:rgba(143,43,47,.16)}
+
+@media (max-width:1180px){.rail{display:none!important}}
+@media (max-width:920px){
+  .chapter{align-items:flex-end;min-height:165svh;padding:0 0 64px}
+  .c-hero .h-hero-meta{display:none}
+  .c-hero .lead{font-size:1.04rem}
+  .chapter-copy,.c-hero .chapter-copy{max-width:none;padding-top:72px;background:linear-gradient(180deg,rgba(244,239,231,0),rgba(244,239,231,.94) 64px)}
+  .chapter-right{margin-left:0}
+  .c-hero{align-items:flex-end;min-height:100svh;padding-bottom:84px}
+  .c-hero .chapter-copy{background:none;padding-top:0}
+  .kinetic{font-size:clamp(3rem,15vw,4.6rem)}
+  .gl-hint{display:none!important}
+  .c-noise{align-items:stretch;justify-content:flex-end;padding-bottom:64px}
+  .chapter-center{text-align:left}
+  .chapter-center .eyebrow{justify-content:flex-start}
+  .noise-list{justify-content:flex-start}
+  .c-proof,.c-cases,.c-method,.c-faq{padding:96px 0}
+  .c-proof{min-height:0}
+  .proof-gap{height:42vh}
+  html:not(.has-gl) .chapter-copy{background:none;padding-top:0}
+  html:not(.has-gl) .chapter{min-height:0;padding:72px 0}
+}
