@@ -117,7 +117,7 @@ export function homePage({ posts }) {
   <div class="container">
     <div class="chapter-copy">
       <span class="eyebrow" data-rise>Consultoria em Power BI, dados e IA · Porto Alegre</span>
-      <h1 id="hero-title" class="kinetic">Dados que viram <em>decisão.</em></h1>
+      <h1 id="hero-title" class="kinetic"><span class="kl">Dados que</span> <span class="kl">viram <em>decisão.</em></span></h1>
       <p class="lead" data-rise>Sou o André. Há mais de 15 anos pego dados espalhados em planilhas, ERPs e sistemas antigos e transformo em decisões claras para diretorias de saúde, jurídico, varejo e indústria.</p>
       <div class="cta-row" data-rise>
         <a class="btn btn-primary" href="${waLink()}" target="_blank" rel="noopener">${brand('whatsapp')}Agendar conversa de 30 min</a>
