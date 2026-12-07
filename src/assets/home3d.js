@@ -31,11 +31,14 @@
     gsap.set(split.chars, { yPercent: 115, rotate: 8, opacity: 0 });
   } else if (h1) gsap.set(h1, { visibility: 'visible' });
 
+  // posição suavizada (mx…) que persegue o alvo (tmx…): mouse, dedo ou cursor fantasma
   let mx = -9999, my = -9999, nx = 0, ny = 0, mouseAct = 0;
+  let tmx = -9999, tmy = -9999, tnx = 0, tny = 0, touching = false;
   window.addEventListener('pointermove', (e) => {
-    mx = e.clientX; my = e.clientY;
-    nx = (e.clientX / innerWidth) * 2 - 1;
-    ny = -((e.clientY / innerHeight) * 2 - 1);
+    if (e.pointerType !== 'mouse' && e.pointerType !== 'pen') return;
+    tmx = e.clientX; tmy = e.clientY;
+    tnx = (e.clientX / innerWidth) * 2 - 1;
+    tny = -((e.clientY / innerHeight) * 2 - 1);
     mouseAct = 1;
   }, { passive: true });
 
@@ -43,13 +46,16 @@
   let lastTouch = -1e9, tiltX = 0, tiltY = 0, hasTilt = false;
   const touchAt = (e) => {
     const p = e.touches && e.touches[0]; if (!p) return;
-    mx = p.clientX; my = p.clientY;
-    nx = (p.clientX / innerWidth) * 2 - 1;
-    ny = -((p.clientY / innerHeight) * 2 - 1);
-    mouseAct = 1; lastTouch = performance.now();
+    tmx = p.clientX; tmy = p.clientY;
+    tnx = (p.clientX / innerWidth) * 2 - 1;
+    tny = -((p.clientY / innerHeight) * 2 - 1);
+    mouseAct = 1; touching = true; lastTouch = performance.now();
   };
+  const touchOff = () => { touching = false; lastTouch = performance.now(); };
   window.addEventListener('touchstart', touchAt, { passive: true });
   window.addEventListener('touchmove', touchAt, { passive: true });
+  window.addEventListener('touchend', touchOff, { passive: true });
+  window.addEventListener('touchcancel', touchOff, { passive: true });
   // Inclinar o celular também gira o cubo (no iPhone, pede permissão no primeiro toque)
   const onTilt = (e) => {
     if (e.gamma == null) return;
@@ -68,27 +74,49 @@
   }
   // Sem dedo na tela: um "cursor fantasma" passeia pelo título para a tipografia continuar viva
   function ghost(now) {
-    if (finePointer || now - lastTouch < 1800 || !h1) return;
+    if (finePointer || touching || now - lastTouch < 1800 || !h1) return;
+    const t = now / 1000, top = h1Box.top - scrollY;
+    tmx = h1Box.left + h1Box.w * (0.5 + 0.48 * Math.sin(t * 0.7));
+    tmy = top + h1Box.h * (0.5 + 0.42 * Math.sin(t * 1.1 + 1));
+    if (hasTilt) { tnx = tiltX; tny = -tiltY; }
+    else { tnx = Math.sin(t * 0.35) * 0.6; tny = Math.cos(t * 0.27) * 0.35; }
+  }
+  // persegue o alvo: rápido com mouse, mais macio com dedo/fantasma (sem saltos)
+  function chase() {
+    if (touching) mouseAct = 1;
+    if (mx < -9000) { mx = tmx; my = tmy; }
+    const k = finePointer ? 0.35 : 0.14;
+    mx = lerp(mx, tmx, k); my = lerp(my, tmy, k);
+    nx = lerp(nx, tnx, k * 0.6); ny = lerp(ny, tny, k * 0.6);
+  }
+
+  // posições das letras medidas uma vez (relativas ao título), sem ler layout a cada quadro
+  let h1Box = { left: 0, top: 0, w: 0, h: 0 };
+  function measureChars() {
+    if (!h1) return;
     const r = h1.getBoundingClientRect();
-    const t = now / 1000;
-    mx = r.left + r.width * (0.5 + 0.48 * Math.sin(t * 0.7));
-    my = r.top + r.height * (0.5 + 0.42 * Math.sin(t * 1.1 + 1));
-    if (hasTilt) { nx = lerp(nx, tiltX, 0.08); ny = lerp(ny, -tiltY, 0.08); }
-    else { nx = Math.sin(t * 0.35) * 0.6; ny = Math.cos(t * 0.27) * 0.35; }
+    h1Box = { left: r.left, top: r.top + scrollY, w: r.width, h: r.height };
+    for (const c of heroChars) {
+      // soma offsets até o documento: posição de layout, ignorando o transform da entrada
+      let x = c.el.offsetWidth / 2, y = c.el.offsetHeight / 2;
+      for (let n = c.el; n; n = n.offsetParent) { x += n.offsetLeft; y += n.offsetTop; }
+      c.px = x; c.py = y;
+    }
   }
 
   const SIG = finePointer ? 150 : 46, AMP = finePointer ? 520 : 420;
   function kineticTick() {
     if (!heroChars.length || scrollY > innerHeight * 1.2) return;
     for (const c of heroChars) {
-      const r = c.el.getBoundingClientRect();
-      const dx = r.left + r.width / 2 - mx;
-      const dy = r.top + r.height / 2 - my;
+      const dx = c.px - mx;
+      const dy = c.py - scrollY - my;
       const k = Math.exp(-(dx * dx + dy * dy) / (2 * SIG * SIG));
       c.tw = 340 + AMP * k;
       c.ts = 100 - 100 * k;
       c.w = lerp(c.w, c.tw, 0.14);
       c.s = lerp(c.s, c.ts, 0.14);
+      if (Math.abs(c.w - (c.lw || 0)) < 1.5 && Math.abs(c.s - (c.ls || 0)) < 1.5) continue;
+      c.lw = c.w; c.ls = c.s;
       c.el.style.fontVariationSettings = `"wght" ${c.w.toFixed(0)}, "SOFT" ${c.s.toFixed(0)}`;
     }
   }
@@ -406,7 +434,8 @@
   };
 
   let W = 0, H = 0, dpr = 1, halfH = CAMZ * Math.tan(FOV / 2), halfW = halfH;
-  function resize() {
+  function resize(e) {
+    if (e && mobile && innerWidth === W && Math.abs(innerHeight - H) < 160) return; // só a barra do navegador
     dpr = Math.min(window.devicePixelRatio || 1, mobile ? 1.5 : 1.75);
     W = innerWidth; H = innerHeight;
     canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
@@ -416,6 +445,7 @@
     gl.uniform1f(U.uPx, canvas.height / (2 * Math.tan(FOV / 2)));
     gl.uniform1f(U.uSize, mobile ? 0.03 : 0.024);
     measure();
+    measureChars();
   }
 
   // ======================================================================
@@ -489,6 +519,7 @@
     requestAnimationFrame(frame);
     const t = (now - t0) / 1000;
     ghost(now);
+    chase();
     kineticTick();
     if (cursor && finePointer) {
       cx = lerp(cx, mx, 0.22); cy = lerp(cy, my, 0.22);
@@ -538,12 +569,13 @@
     if (heroChars.length) tl.to(heroChars.map((c) => c.el), { yPercent: 0, rotate: 0, opacity: 1, duration: 1.3, stagger: 0.035 }, 0);
     tl.to(home.querySelectorAll('.c-hero [data-rise]'), { opacity: 1, y: 0, duration: 1, stagger: 0.08, ease: 'power3.out' }, 0.45);
     tl.from(canvas, { scale: 1.25, duration: 2.2 }, 0);
+    tl.call(measureChars, null, 1.8);
     tl.from('.gl-hint, .scroll-cue', { opacity: 0, duration: 1 }, 1.2);
   }
 
   resize();
   window.addEventListener('resize', resize);
-  ScrollTrigger.addEventListener('refresh', measure);
+  ScrollTrigger.addEventListener('refresh', () => { measure(); measureChars(); });
   setPair(0, 0);
   requestAnimationFrame(frame);
 
