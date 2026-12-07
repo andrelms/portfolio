@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wireframe — André Machado Consultoria (Carta 2)</title>
+<style>
+  :root{--g1:#f2f2f2;--g2:#e2e2e2;--g3:#c9c9c9;--g4:#8a8a8a;--ink:#222}
+  *{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,sans-serif;color:var(--ink);background:#fff}
+  .scene{position:relative;padding:56px 5vw;border-bottom:2px dashed var(--g3)}
+  .tag{position:absolute;top:12px;left:5vw;font:600 12px/1 ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--g4)}
+  .note{font:12px/1.4 ui-monospace,monospace;color:var(--g4);margin-top:12px;max-width:70ch}
+  .dark{background:#5b5b5b;color:#fff}.dark .tag,.dark .note{color:#ddd}
+  .alt{background:var(--g1)}
+  .asset{display:flex;align-items:center;justify-content:center;background:var(--g2);border:1px solid var(--g3);color:var(--g4);font:13px ui-monospace,monospace;text-align:center;padding:8px}
+  .dark .asset{background:#777;border-color:#999;color:#eee}
+  h1{font:600 clamp(2.4rem,6.5vw,6rem)/1 Georgia,serif;margin:0 0 20px;letter-spacing:-.02em}
+  h2{font:600 clamp(1.8rem,4vw,3.6rem)/1.05 Georgia,serif;margin:0 0 16px}
+  .btn{display:inline-block;padding:12px 20px;border:2px solid currentColor;border-radius:99px;font-weight:700;margin:8px 8px 0 0}
+  .btn.p{background:#444;color:#fff;border-color:#444}
+  .grid{display:grid;grid-template-columns:7fr 5fr;gap:5vw;align-items:center}
+  .rows li{display:grid;grid-template-columns:60px 1fr 1.2fr;gap:20px;padding:18px 0;border-top:1px solid var(--g3);list-style:none}
+  .rows{padding:0;margin:0}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}.stats b{display:block;font:600 3rem/1 Georgia,serif}
+  .h-track{display:flex;gap:24px;overflow-x:auto}.h-track>div{flex:0 0 60vw;min-height:46vh;border:1px solid var(--g3);padding:24px;background:#fff}
+  .steps{display:grid;gap:18px}.steps div{border-left:3px solid var(--g3);padding:10px 16px}
+  .pin{min-height:80vh;display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:center}
+  .lines p{margin:6px 0;font:600 1.3rem/1.3 Georgia,serif;opacity:.85}
+  @media(max-width:760px){.grid,.pin{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.rows li{grid-template-columns:40px 1fr}.rows li span:last-child{grid-column:2}.h-track>div{flex-basis:85vw}}
+</style>
+</head>
+<body>
+
+<section class="scene" style="min-height:100vh">
+  <span class="tag">Cena 1 — Com nome e rosto (hero, 100vh, fundo papel)</span>
+  <div class="grid" style="min-height:80vh">
+    <div>
+      <p class="note" style="margin:0 0 12px">eyebrow: Consultoria de dados · Porto Alegre</p>
+      <h1>Consultoria de dados e IA com nome, rosto e telefone.</h1>
+      <p style="max-width:52ch;font-size:1.15rem">Sou o André. Há mais de 15 anos transformo números confusos em decisões claras para diretorias de saúde, jurídico, varejo e indústria, com Power BI, engenharia de dados e IA.</p>
+      <span class="btn p">Agendar conversa de 30 min</span><span class="btn">Ver cases</span>
+      <p class="note">Porto Alegre · RS — atendimento em todo o Brasil</p>
+    </div>
+    <div class="asset" style="aspect-ratio:9/14">[andre-hero-9x16.mp4]<br>abre de faixa fina → retrato (clip-path)</div>
+  </div>
+  <p class="note">Saída: retrato encolhe, fundo escurece para navy.</p>
+</section>
+
+<section class="scene dark" style="min-height:140vh">
+  <span class="tag">Cena 2 — Queda livre (navy, cena presa, vídeo tocado pela rolagem)</span>
+  <div class="pin">
+    <div>
+      <h2>Sem dados confiáveis, gestão é queda livre.</h2>
+      <div class="lines"><p>— Cada área com a sua planilha.</p><p>— Painel que demora minutos para abrir.</p><p>— Reunião que vira debate de número.</p></div>
+      <p style="margin-top:28px;font-size:1.2rem">Eu cuido da base para você decidir com os pés no chão.</p>
+    </div>
+    <div class="asset" style="aspect-ratio:9/16;max-height:80vh">[andre-salto-9x16.mp4]<br>avião → queda → pouso na mesa<br>(scrub pela rolagem)</div>
+  </div>
+  <p class="note">Saída: cortina sobe revelando o fundo papel.</p>
+</section>
+
+<section class="scene">
+  <span class="tag">Cena 3 — O que eu faço (lista editorial numerada)</span>
+  <h2>O que eu faço, em português claro.</h2>
+  <ul class="rows">
+    <li><span>01</span><b>Consultoria em Power BI</b><span>Painéis que a diretoria usa, com números que batem.</span></li>
+    <li><span>02</span><b>Engenharia de dados</b><span>Uma base única no Databricks ou no Microsoft Fabric.</span></li>
+    <li><span>03</span><b>Migração Qlik → Power BI</b><span>Troca sem parar a operação, sprint a sprint.</span></li>
+    <li><span>04</span><b>IA para empresas</b><span>IA generativa no fluxo real, com segurança e LGPD.</span></li>
+    <li><span>05</span><b>Automação com Python</b><span>Menos planilha manual, mais tempo para decidir.</span></li>
+    <li><span>06</span><b>Treinamento in company</b><span>Seu time autônomo em Power BI.</span></li>
+  </ul>
+  <p class="note">Fio de cada linha desenha ao entrar; hover/centro abre o resumo. Saída: a próxima cena sobe por cima (stacking).</p>
+</section>
+
+<section class="scene dark">
+  <span class="tag">Cena 4 — Provas (navy, contadores + faixa de clientes)</span>
+  <h2>Números de quem já fez em produção.</h2>
+  <div class="stats"><div><b>15+</b>anos de carreira</div><div><b>~1,5 bi</b>linhas migradas para Lakehouse</div><div><b>+10 mil</b>processos jurídicos identificados</div><div><b>7</b>setores atendidos</div></div>
+  <p class="note">Faixa deslizando: Dell Technologies (parceria) · Unimed Porto Alegre · Sistema FIERGS · Refrigeração Dufrio · Futuro Previdência · Eichenberg &amp; Lobato</p>
+</section>
+
+<section class="scene alt">
+  <span class="tag">Cena 5 — Cases (cena presa, rolagem horizontal no desktop)</span>
+  <h2>Projetos com impacto que dá para medir.</h2>
+  <div class="h-track">
+    <div><b style="font:600 2.6rem Georgia">~1,5 bi</b><p>Infinilabs · parceria Dell: 20+ anos de dados migrados para Databricks e Fabric.</p></div>
+    <div><b style="font:600 2.6rem Georgia">30 min</b><p>Dufrio: supply chain atualizado a cada 30 min em 4 CDs.</p></div>
+    <div><b style="font:600 2.6rem Georgia">+10 mil</b><p>Eichenberg &amp; Lobato: processos identificados para recuperação de honorários.</p></div>
+  </div>
+  <span class="btn">Ver todos os cases</span>
+</section>
+
+<section class="scene">
+  <span class="tag">Cena 6 — Sob medida (vídeo preso à esquerda, etapas passam à direita)</span>
+  <div class="pin" style="min-height:60vh">
+    <div class="asset" style="aspect-ratio:9/14;max-height:70vh">[andre-punho-9x16.mp4]</div>
+    <div>
+      <h2>Ajustado ao seu negócio, sem caixa-preta.</h2>
+      <div class="steps"><div><b>1. Diagnóstico</b><br>Perguntas de negócio, fontes e KPIs.</div><div><b>2. Arquitetura</b><br>Modelo e base desenhados para crescer.</div><div><b>3. Entrega em ciclos</b><br>Partes prontas a cada etapa, validadas com o seu time.</div><div><b>4. Autonomia</b><br>Documentação e treinamento: o conhecimento fica com você.</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="scene alt">
+  <span class="tag">Cena 7 — Prazer, André</span>
+  <div class="grid">
+    <div><h2>Prazer, sou o André.</h2><p style="max-width:56ch">Comecei no comercial e no financeiro, passei por BI no varejo, na saúde, no jurídico e na indústria, e hoje lidero projetos de engenharia de dados e IA. Falo a língua da diretoria e a do time técnico.</p><p class="note">Especialista em Ciência de Dados e IA (PUCRS) · Administração · Databricks, Fabric, Power BI, Azure, GCP</p><span class="btn">Conhecer minha trajetória</span></div>
+    <div style="display:grid;gap:12px"><div class="asset" style="aspect-ratio:5/6">[andre-machado-consultor-dados.avif]</div><div class="asset" style="aspect-ratio:16/10">[marca-bordada-andre-machado.avif]</div></div>
+  </div>
+</section>
+
+<section class="scene">
+  <span class="tag">Cena 8 — Dúvidas (FAQ, respiro)</span>
+  <h2>Perguntas frequentes</h2>
+  <p class="note">6 perguntas em acordeão (conteúdo atual da home).</p>
+</section>
+
+<section class="scene dark" style="min-height:160vh">
+  <span class="tag">Cena 9 — PROTAGONISTA: ele se vira para você (navy, presa 320vh)</span>
+  <div class="asset" style="aspect-ratio:16/9;margin-top:24px">[escritorio-360/frame_0001…0088.webp]<br>canvas tocado pela rolagem: perfil → costas → de frente</div>
+  <div class="lines" style="margin-top:24px">
+    <p>1 (perfil) — Aqui não tem call center.</p>
+    <p>2 (costas) — Nem um time que você nunca vai conhecer.</p>
+    <p>3 (virando) — Tem uma mesa, um café e tempo para entender o seu negócio.</p>
+    <p>4 (de frente) — Vamos conversar?</p>
+  </div>
+  <span class="btn p" style="background:#fff;color:#333">Chamar o André no WhatsApp</span><span class="btn">(51) 99883-7555</span>
+  <p class="note">Celular: quadro 4:5 centrado no rosto, cena presa de 220vh. Movimento reduzido: só o último frame + CTA.</p>
+</section>
+
+<section class="scene alt"><span class="tag">Rodapé</span><p class="note">Marca · serviços · empresa · contato (endereço, CNPJ) · redes. WhatsApp flutuante no celular.</p></section>
+</body>
+</html>

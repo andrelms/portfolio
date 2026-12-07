@@ -18,7 +18,7 @@ export const site = {
     'Consultoria de dados em Porto Alegre: Power BI, engenharia de dados (Databricks, Microsoft Fabric), migração Qlik → Power BI, IA generativa e treinamentos in company. Atendimento em todo o Brasil.',
   locale: 'pt_BR',
   lang: 'pt-BR',
-  themeColor: '#080b0f',
+  themeColor: '#f4efe7',
 
   // Contato (NAP — mantenha idêntico ao Perfil da Empresa no Google)
   phoneDisplay: '(51) 99883-7555',

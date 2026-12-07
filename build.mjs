@@ -49,6 +49,11 @@ const jsHash = crypto.createHash('sha256').update(rawJs).digest('hex').slice(0, 
 const jsFile = `main.${jsHash}.js`;
 fs.writeFileSync(path.join(dist, 'assets', jsFile), rawJs);
 
+// Passeio 3D da Home (WebGL puro, sem biblioteca) — só carrega na página inicial
+const raw3d = fs.readFileSync(path.join(root, 'src/assets/home3d.js'), 'utf8');
+const home3dFile = `home3d.${crypto.createHash('sha256').update(raw3d).digest('hex').slice(0, 8)}.js`;
+fs.writeFileSync(path.join(dist, 'assets', home3dFile), raw3d);
+
 // 3. Carrega posts e calcula wordCount + readingTime
 const postsDir = path.join(root, 'src/content/posts');
 const posts = [];
@@ -76,7 +81,7 @@ const pages = [
 ];
 
 for (const pg of pages) {
-  const html = layout({ ...pg, services, css, jsFile });
+  const html = layout({ ...pg, services, css, jsFile, home3dFile });
   const relFile = pg.file || (pg.path === '/' ? 'index.html' : path.join(pg.path.slice(1), 'index.html'));
   const outFile = path.join(dist, relFile);
   fs.mkdirSync(path.dirname(outFile), { recursive: true });
