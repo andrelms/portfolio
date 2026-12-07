@@ -604,7 +604,7 @@ html:not(.motion) .preloader{display:none}
   .c-hero .lead{font-size:1.04rem}
   .chapter-copy,.c-hero .chapter-copy{max-width:none;padding-top:72px;background:linear-gradient(180deg,rgba(244,239,231,0),rgba(244,239,231,.94) 64px)}
   .chapter-right{margin-left:0}
-  .c-hero{align-items:flex-end;min-height:100svh;padding-bottom:84px}
+  .c-hero{align-items:flex-start;min-height:100svh;padding-top:max(36svh,250px);padding-bottom:72px}
   .c-hero .chapter-copy{background:none;padding-top:0}
   .kinetic{font-size:clamp(3rem,15vw,4.6rem)}
   .gl-hint{display:none!important}

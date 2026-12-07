@@ -384,10 +384,24 @@
   // ======================================================================
   const chapters = [...home.querySelectorAll('[data-form]')];
   const railItems = [...home.querySelectorAll('.rail li')];
-  let anchors = [], T = 1;
+  let anchors = [], T = 1, heroFit = null;
   function measure() {
     T = innerHeight * 0.75;
     anchors = chapters.map((c) => c.getBoundingClientRect().top + scrollY - innerHeight * 0.6);
+    // celular: o cubo do início ocupa só o espaço livre entre o cabeçalho e o texto
+    heroFit = null;
+    const hero = home.querySelector('.c-hero'), first = hero && hero.querySelector('.chapter-copy');
+    const head = document.querySelector('.site-header, header');
+    if (mobile && first) {
+      const top = (head ? head.getBoundingClientRect().bottom : 70) + scrollY + 10;
+      const bottom = first.getBoundingClientRect().top + scrollY - 18;
+      const avail = Math.max(60, bottom - top);
+      const worldH = (avail / innerHeight) * 2 * halfH;
+      heroFit = {
+        y: -(((top + bottom) / 2) / innerHeight * 2 - 1) * halfH,
+        s: Math.min(Math.min(1, (halfW * 0.92) / 1.75) * 0.6, worldH / 4.4),
+      };
+    }
   }
   const sideX = (c) => {
     const s = c.dataset.side || 'center';
@@ -399,14 +413,14 @@
       const a = c.querySelector(c.dataset.anchor);
       if (a) { const r = a.getBoundingClientRect(); return -((r.top + r.height / 2) / innerHeight * 2 - 1) * halfH; }
     }
-    if (mobile && c.classList.contains('c-hero')) return halfH * 0.6;
+    if (heroFit && c.classList.contains('c-hero')) return heroFit.y;
     return mobile && (c.dataset.side || 'center') !== 'center' ? halfH * 0.3 : 0;
   };
   const dimOf = (c) => (c.dataset.dim !== undefined ? Number(c.dataset.dim) : 1);
   const scaleOf = (c) => {
     const f = c.dataset.form;
     const base = mobile ? Math.min(1, (halfW * 0.92) / 1.75) : 1;
-    if (mobile && c.classList.contains('c-hero')) return base * 0.46;
+    if (heroFit && c.classList.contains('c-hero')) return heroFit.s;
     if (mobile && c.dataset.form === 'portrait') return base * 1.15;
     if (mobile && c.dataset.side !== 'center') return base * 0.82;
     return f === 'chaos' || f === 'dust' || f === 'ring' ? 1 : base;
