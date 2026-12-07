@@ -38,7 +38,7 @@ const brandPaths = {
 };
 export const brand = (name) => `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">${brandPaths[name]}</svg>`;
 
-export const logoMark = `<svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><polygon points="32,6 54.5,19 32,32 9.5,19" fill="#313f50"/><polygon points="9.5,19 32,32 32,58 9.5,45" fill="#202a36"/><polygon points="32,32 54.5,19 54.5,45 32,58" fill="#151c25"/><path d="M32 6 54.5 19v26L32 58 9.5 45V19z" fill="none" stroke="#c9a84c" stroke-opacity=".55" stroke-width="1.5" stroke-linejoin="round"/><path d="M32 32V58M9.5 19 32 32 54.5 19" fill="none" stroke="#080b0f" stroke-width="1.8" stroke-linejoin="round"/><path d="M20.8 25.5 32 19l11.2 6.5v13L32 45l-11.2-6.5z" fill="none" stroke="#e8c97a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="19" r="3.6" fill="#e8c97a"/><circle cx="20.8" cy="38.5" r="3.6" fill="#e8c97a"/><circle cx="43.2" cy="38.5" r="3.6" fill="#e8c97a"/></svg>`;
+export const logoMark = `<svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><polygon points="32,6 54.5,19 32,32 9.5,19" fill="#24427e"/><polygon points="9.5,19 32,32 32,58 9.5,45" fill="#7d838d"/><polygon points="32,32 54.5,19 54.5,45 32,58" fill="#8f2b2f"/><path d="M32 32V58M9.5 19 32 32 54.5 19" fill="none" stroke="#f4efe7" stroke-opacity=".5" stroke-width="1.2" stroke-linejoin="round"/><path d="M20.8 25.5 32 19l11.2 6.5v13L32 45l-11.2-6.5z" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="19" r="3.2" fill="#fff"/><circle cx="20.8" cy="38.5" r="3.2" fill="#fff"/><circle cx="43.2" cy="38.5" r="3.2" fill="#fff"/></svg>`;
 
 // ---------- Imagem responsiva do fundador ----------
 export const heroVideo = () => `
@@ -338,7 +338,7 @@ ${noindex ? '' : `<link rel="canonical" href="${url}">
 <link rel="alternate" hreflang="x-default" href="${url}">`}
 <meta name="author" content="${esc(site.founder.name)}">
 <meta name="theme-color" content="${site.themeColor}">
-<meta name="color-scheme" content="dark">
+<meta name="color-scheme" content="light">
 <meta name="format-detection" content="telephone=no">
 <meta name="geo.region" content="BR-RS">
 <meta name="geo.placename" content="Porto Alegre">
@@ -362,8 +362,8 @@ ${article ? `<meta property="article:published_time" content="${article.date}T09
 <meta name="twitter:title" content="${esc(title)}">
 <meta name="twitter:description" content="${esc(description)}">
 <meta name="twitter:image" content="${abs(ogImage)}">
-<link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 ${preloadPortrait ? '<link rel="preload" as="image" href="/assets/img/andre-hero-9x16-poster.jpg" fetchpriority="high">' : ''}
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -371,6 +371,11 @@ ${preloadPortrait ? '<link rel="preload" as="image" href="/assets/img/andre-hero
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="alternate" type="application/rss+xml" title="Blog —  ${esc(site.name)}" href="/blog/rss.xml">
 <style>${css}</style>
+<script>document.documentElement.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('motion')</script>
+<script src="/assets/vendor/gsap.min.js" defer></script>
+<script src="/assets/vendor/ScrollTrigger.min.js" defer></script>
+<script src="/assets/vendor/SplitText.min.js" defer></script>
+<script src="/assets/vendor/lenis.min.js" defer></script>
 <script src="/assets/${jsFile}" defer></script>
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>
 </head>

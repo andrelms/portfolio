@@ -51,16 +51,15 @@ await baseBrand.clone().resize(800, 504).webp({ quality: 82 }).toFile(path.join(
 await baseBrand.clone().resize(480, 303).webp({ quality: 80 }).toFile(path.join(imgDir, 'marca-bordada-andre-machado-480.webp'));
 await baseBrand.clone().resize(800, 504).jpeg({ quality: 84, mozjpeg: true }).toFile(path.join(imgDir, 'marca-bordada-andre-machado.jpg'));
 
-// 2. Favicons & App Icons (Cubo isométrico adaptado à paleta do site: grafite/navy + dourado)
-const cubeInner = `<polygon points="32,6 54.5,19 32,32 9.5,19" fill="#313f50"/>
-  <polygon points="9.5,19 32,32 32,58 9.5,45" fill="#202a36"/>
-  <polygon points="32,32 54.5,19 54.5,45 32,58" fill="#151c25"/>
-  <path d="M32 6 54.5 19v26L32 58 9.5 45V19z" fill="none" stroke="#c9a84c" stroke-opacity="0.55" stroke-width="1.5" stroke-linejoin="round"/>
-  <path d="M32 32V58M9.5 19 32 32 54.5 19" fill="none" stroke="#080b0f" stroke-width="1.8" stroke-linejoin="round"/>
-  <path d="M20.8 25.5 32 19l11.2 6.5v13L32 45l-11.2-6.5z" fill="none" stroke="#e8c97a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="32" cy="19" r="3.6" fill="#e8c97a"/>
-  <circle cx="20.8" cy="38.5" r="3.6" fill="#e8c97a"/>
-  <circle cx="43.2" cy="38.5" r="3.6" fill="#e8c97a"/>`;
+// 2. Favicons & App Icons (cubo isométrico nas cores do bordado: azul, cinza e vinho)
+const cubeInner = `<polygon points="32,6 54.5,19 32,32 9.5,19" fill="#24427e"/>
+  <polygon points="9.5,19 32,32 32,58 9.5,45" fill="#7d838d"/>
+  <polygon points="32,32 54.5,19 54.5,45 32,58" fill="#8f2b2f"/>
+  <path d="M32 32V58M9.5 19 32 32 54.5 19" fill="none" stroke="#f4efe7" stroke-opacity="0.5" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M20.8 25.5 32 19l11.2 6.5v13L32 45l-11.2-6.5z" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="32" cy="19" r="3.2" fill="#fff"/>
+  <circle cx="20.8" cy="38.5" r="3.2" fill="#fff"/>
+  <circle cx="43.2" cy="38.5" r="3.2" fill="#fff"/>`;
 
 const brandSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">${cubeInner}</svg>`;
 

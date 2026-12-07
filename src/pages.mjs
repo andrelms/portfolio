@@ -3,7 +3,7 @@ import { site, waLink } from '../site.config.mjs';
 import { services, serviceBySlug } from './content/services.mjs';
 import { cases, caseBySlug } from './content/cases.mjs';
 import {
-  esc, abs, icon, brand, heroVideo, officeVideo, precisionVideo, saltoVideo, punhoVideo, portrait, breadcrumbHtml, breadcrumbLd, faqLd, faqHtml, ctaBand,
+  esc, abs, icon, brand, heroVideo, officeVideo, precisionVideo, saltoVideo, punhoVideo, portrait, brandEmbroidery, breadcrumbHtml, breadcrumbLd, faqLd, faqHtml, ctaBand,
   orgId, personId, websiteId,
 } from './templates.mjs';
 
@@ -96,147 +96,212 @@ export function homePage({ posts }) {
   const description =
     'Consultoria de dados em Porto Alegre: Power BI, Databricks, Microsoft Fabric, migração Qlik → Power BI e IA generativa. 15+ anos de experiência.';
   const featuredCases = ['infinilabs-dell-lakehouse', 'dufrio-supply-chain', 'eichenberg-lobato-honorarios'].map((s) => caseBySlug[s]);
+  const clients = ['Dell Technologies (parceria)', 'Unimed Porto Alegre', 'Sistema FIERGS', 'Refrigeração Dufrio', 'Futuro Previdência', 'Eichenberg &amp; Lobato'];
+  const fallFrames = 80;
+  const turnFrames = 88;
+  const pad = (n) => String(n).padStart(3, '0');
 
   const body = `
-<section class="hero" aria-labelledby="hero-title">
-  <div class="container hero-grid">
+<div class="home">
+
+<!-- CENA 1 — Com nome e rosto -->
+<section class="scene h-hero" data-theme="paper" aria-labelledby="hero-title">
+  <div class="container h-hero-grid">
     <div>
-      <span class="eyebrow">Consultoria de dados · Porto Alegre</span>
-      <h1 id="hero-title">Consultoria em Power BI, Dados e IA <span class="serif">que vira decisão.</span></h1>
-      <p class="lead">Dados confiáveis, painéis que a diretoria usa e IA que tira o trabalho repetitivo do caminho.</p>
-      <div class="cta-row">
-        <a class="btn btn-primary" href="${waLink()}" target="_blank" rel="noopener">${brand('whatsapp')}Agendar uma conversa</a>
-        <a class="btn btn-ghost" href="/cases/">Ver resultados ${icon('arrow')}</a>
+      <span class="eyebrow" data-rise>Consultoria em Power BI, dados e IA · Porto Alegre</span>
+      <h1 id="hero-title" data-split>Consultoria de dados e IA com <em>nome, rosto e telefone.</em></h1>
+      <p class="lead" data-rise>Sou o André. Há mais de 15 anos transformo números confusos em decisões claras para diretorias de saúde, jurídico, varejo e indústria, com Power BI, engenharia de dados e IA.</p>
+      <div class="cta-row" data-rise>
+        <a class="btn btn-primary" href="${waLink()}" target="_blank" rel="noopener">${brand('whatsapp')}Agendar conversa de 30 min</a>
+        <a class="btn btn-ghost" href="/cases/">Ver cases ${icon('arrow')}</a>
       </div>
-      <ul class="hero-trust">
+      <ul class="h-hero-meta" data-rise>
         <li>${icon('pin')}Porto Alegre · RS</li>
         <li>${icon('globe')}Atendimento em todo o Brasil</li>
+        <li>${icon('shield')}CNPJ ${site.cnpj}</li>
       </ul>
     </div>
-    <div class="portrait">
-      <div class="portrait-frame">
-        ${heroVideo()}
-        <div class="portrait-caption"><strong>André Machado</strong><span>Especialista em Ciência de Dados e IA · PUCRS</span></div>
+    <figure class="h-hero-media" style="margin:0">
+      <div class="h-hero-frame">${heroVideo()}</div>
+      <figcaption class="h-hero-caption" data-rise><strong>André Machado</strong><span>Ciência de Dados e IA · PUCRS</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- CENA 2 — Queda livre -->
+<section class="scene s-fall on-navy" data-theme="navy" aria-labelledby="fall-title">
+  <div class="seq-pin" data-seq="fall">
+    <div class="fall-copy">
+      <span class="eyebrow">O problema</span>
+      <h2 id="fall-title" data-split>Sem dados confiáveis, gestão é <span class="serif">queda livre.</span></h2>
+      <ol class="fall-lines">
+        <li data-fall="0.12"><span>i.</span>Cada área com a sua planilha.</li>
+        <li data-fall="0.32"><span>ii.</span>Painel que demora minutos para abrir.</li>
+        <li data-fall="0.52"><span>iii.</span>Reunião que vira debate de número.</li>
+      </ol>
+      <p class="fall-land" data-fall="0.8">Eu cuido da base para você <strong>decidir com os pés no chão.</strong></p>
+    </div>
+    <div class="fall-media">
+      <img class="seq-poster" src="/assets/frames/salto/f${pad(fallFrames)}.webp" width="432" height="768" alt="André Machado de terno, depois do salto, já sentado à mesa com o notebook" loading="lazy" decoding="async">
+      <canvas class="seq-canvas" data-frames="/assets/frames/salto/f" data-count="${fallFrames}" data-fit="cover" aria-hidden="true"></canvas>
+    </div>
+  </div>
+</section>
+
+<!-- CENA 3 — O que eu faço -->
+<section class="scene section" id="servicos" data-theme="paper" aria-labelledby="servicos-title">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow" data-rise>O que eu faço</span>
+      <h2 id="servicos-title" data-split>O que eu faço, <span class="serif">em português claro.</span></h2>
+    </div>
+    <ol class="svc-list">
+      ${services
+        .map(
+          (s, i) => `<li class="svc-item" data-rise>
+        <span class="svc-num">${String(i + 1).padStart(2, '0')}</span>
+        <h3><a href="/servicos/${s.slug}/">${esc(s.name)}</a></h3>
+        <p>${esc(s.short)}</p>
+        <span class="svc-go" aria-hidden="true">${icon('arrow')}</span>
+      </li>`
+        )
+        .join('')}
+    </ol>
+  </div>
+</section>
+
+<!-- CENA 4 — Provas -->
+<section class="scene section s-proof on-navy" data-theme="navy" aria-labelledby="numeros-title">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow" data-rise>Provas</span>
+      <h2 id="numeros-title" data-split>Números de quem já fez <span class="serif">em produção.</span></h2>
+    </div>
+    <div class="stats">
+      <div class="stat" data-rise><b data-count="15" data-suffix="+">15+</b><span>anos de carreira entre negócio, BI e engenharia de dados</span></div>
+      <div class="stat" data-rise><b data-count="1.5" data-prefix="~" data-suffix=" bi" data-decimals="1">~1,5 bi</b><span>de linhas migradas para Lakehouse Bronze/Silver/Gold</span></div>
+      <div class="stat" data-rise><b data-count="10" data-prefix="+" data-suffix=" mil">+10 mil</b><span>processos jurídicos identificados para recuperar honorários</span></div>
+      <div class="stat" data-rise><b data-count="7">7</b><span>setores: saúde, finanças, jurídico, varejo, indústria, educação e tecnologia</span></div>
+    </div>
+  </div>
+  <div class="container"><p class="marquee-label" style="margin-top:clamp(56px,7vw,96px)">Experiência em projetos com</p></div>
+  <div class="marquee" style="margin-top:0" aria-label="Clientes: ${clients.join(', ')}">
+    <div class="marquee-track" aria-hidden="true">${[...clients, ...clients].map((c) => `<span>${c}</span>`).join('')}</div>
+  </div>
+</section>
+
+<!-- CENA 5 — Cases -->
+<section class="scene section hcases" data-theme="paper2" aria-labelledby="cases-title">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow" data-rise>Cases</span>
+      <h2 id="cases-title" data-split>Projetos com impacto <span class="serif">que dá para medir.</span></h2>
+    </div>
+  </div>
+  <div class="hcases-viewport">
+    <div class="hcases-track">
+      ${featuredCases
+        .map(
+          (c) => `<article class="hcase case">
+        <div class="case-top"><span>${esc(c.sector)}</span><span>${esc(c.period)}</span></div>
+        <div class="case-metric">${esc(c.metric)}</div>
+        <div class="case-metric-label">${esc(c.metricLabel)}</div>
+        <h3>${esc(c.title)}</h3>
+        <div class="case-client">${esc(c.client)}</div>
+        <p>${esc(c.result)}</p>
+      </article>`
+        )
+        .join('')}
+      <div class="hcase-end">
+        <p>Mais projetos em saúde, finanças, indústria e educação.</p>
+        <div><a class="btn btn-ghost" href="/cases/">Ver todos os cases ${icon('arrow')}</a></div>
       </div>
     </div>
   </div>
 </section>
 
-<section class="trust" aria-label="Experiência em projetos">
-  <div class="container trust-inner">
-    <span class="trust-label">Experiência em projetos com</span>
-    <ul class="trust-list">
-      <li>Dell Technologies (parceria)</li><li>Unimed Porto Alegre</li><li>Sistema FIERGS</li><li>Refrigeração Dufrio</li><li>Futuro Previdência</li><li>Eichenberg &amp; Lobato</li>
-    </ul>
-  </div>
-</section>
-
-<section class="section" id="servicos" aria-labelledby="servicos-title">
+<!-- CENA 6 — Sob medida -->
+<section class="scene section" data-theme="paper" aria-labelledby="processo-title">
   <div class="container">
     <div class="section-head">
-      <span class="eyebrow">O que eu entrego</span>
-      <h2 id="servicos-title">Serviços de dados de ponta a ponta, <span class="serif">do dado bruto à decisão</span></h2>
-      <p>Da fundação de dados ao painel na mesa da diretoria — e à IA que automatiza o trabalho repetitivo. Um único responsável técnico, com visão de negócio.</p>
+      <span class="eyebrow" data-rise>Como eu trabalho</span>
+      <h2 id="processo-title" data-split>Ajustado ao seu negócio, <span class="serif">sem caixa-preta.</span></h2>
     </div>
-    <div class="grid grid-3">${services.map((s) => serviceCard(s)).join('')}</div>
-  </div>
-</section>
-
-<section class="section section-alt" aria-labelledby="numeros-title">
-  <div class="container">
-    <div class="section-head center">
-      <span class="eyebrow">Resultados</span>
-      <h2 id="numeros-title">Números de quem já fez <span class="serif">em produção</span></h2>
-    </div>
-    <div class="stats reveal">
-      <div class="stat"><b>15+</b><span>anos de carreira entre áreas de negócio, BI e engenharia de dados</span></div>
-      <div class="stat"><b>~1,5 bi</b><span>de linhas migradas para arquitetura Lakehouse Bronze/Silver/Gold</span></div>
-      <div class="stat"><b>+10 mil</b><span>processos jurídicos identificados para recuperação de honorários</span></div>
-      <div class="stat"><b>7</b><span>setores atendidos: saúde, finanças, jurídico, varejo, indústria, educação e tecnologia</span></div>
-    </div>
-  </div>
-</section>
-
-<section class="section" aria-labelledby="cases-title">
-  <div class="container">
-    <div class="section-head">
-      <span class="eyebrow">Cases</span>
-      <h2 id="cases-title">Projetos que geraram <span class="serif">impacto mensurável</span></h2>
-      <p>Uma amostra de desafios reais resolvidos com dados. Veja todos na página de cases.</p>
-    </div>
-    <div class="grid grid-3">${featuredCases.map((c) => caseCard(c)).join('')}</div>
-    <p style="margin-top:32px"><a class="btn btn-ghost" href="/cases/">Ver todos os cases ${icon('arrow')}</a></p>
-  </div>
-</section>
-
-<section class="section section-alt" aria-labelledby="processo-title">
-  <div class="container">
-    <div class="section-head">
-      <span class="eyebrow">Como trabalho</span>
-      <h2 id="processo-title">Um método simples, <span class="serif">sem caixa-preta</span></h2>
-      <p>Entregas curtas, números validados com a sua equipe e transferência de conhecimento do início ao fim.</p>
-    </div>
-    <ol class="steps">${process.map((p) => `<li class="step reveal"><h3>${p.t}</h3><p>${p.d}</p></li>`).join('')}</ol>
-  </div>
-</section>
-
-<section class="section" aria-labelledby="movimento-title">
-  <div class="container split split-video">
-    <div class="salto-wrap reveal">
-      <div class="salto-frame">
-        ${saltoVideo()}
-        <button class="video-mute-btn" type="button" aria-pressed="false" aria-label="Ativar áudio do vídeo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path class="mute-x" d="m22 9-6 6M16 9l6 6"/><path class="sound-waves" d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14" style="display:none"/></svg><span>Ativar som</span></button>
+    <div class="method-grid">
+      <div class="method-media">
+        <div class="media-frame">${punhoVideo()}</div>
+      </div>
+      <div class="method-track">
+        <span class="method-progress" aria-hidden="true"></span>
+        <ol class="method-steps">
+          ${process.map((p) => `<li class="method-step"><h3>${p.t}</h3><p>${p.d}</p></li>`).join('')}
+        </ol>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- CENA 7 — Prazer, André -->
+<section class="scene section" data-theme="paper2" aria-labelledby="sobre-title">
+  <div class="container about-grid">
     <div>
-      <span class="eyebrow">Decisão no segundo certo</span>
-      <h2 id="movimento-title" style="font-size:clamp(1.9rem,3.4vw,2.7rem)">Sem dados confiáveis, gestão é <span class="serif gold">queda livre.</span></h2>
-      <p class="prose-lg">Quando números chegam atrasados ou cada área defende uma planilha diferente, a diretoria decide no escuro. Eu estruturo a base de dados, os indicadores em tempo real e a automação com IA para que cada decisão aconteça com segurança e precisão.</p>
-      <ul class="checklist">
-        <li>${icon('check')}Arquitetura Lakehouse e pipelines confiáveis sem retrabalho manual</li>
-        <li>${icon('check')}Dashboards executivos rápidos para decidir na hora</li>
-        <li>${icon('check')}IA generativa integrada ao fluxo real da operação</li>
-      </ul>
-      <div class="cta-row">
-        <a class="btn btn-primary" href="${waLink()}" target="_blank" rel="noopener">${brand('whatsapp')}Agendar diagnóstico</a>
-        <a class="btn btn-ghost" href="/sobre/">Conhecer trajetória ${icon('arrow')}</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section section-alt" aria-labelledby="sobre-title">
-  <div class="container split">
-    <div class="salto-wrap reveal">
-      <div class="salto-frame">${punhoVideo()}</div>
-    </div>
-    <div>
-      <span class="eyebrow">Quem conduz os projetos</span>
-      <h2 id="sobre-title" style="font-size:clamp(1.9rem,3.4vw,2.7rem)">Prazer, sou o André. <span class="serif gold">Dados, negócio e propósito.</span></h2>
-      <p class="prose-lg">Comecei na área comercial e financeira, passei por BI em empresas de varejo, saúde, jurídico e indústria e hoje lidero projetos de engenharia de dados e IA. Essa trajetória me permite falar a língua da diretoria e a do time técnico — e traduzir uma na outra.</p>
-      <ul class="checklist">
+      <span class="eyebrow" data-rise>Quem conduz os projetos</span>
+      <h2 id="sobre-title" data-split style="font-size:var(--fs-h2)">Prazer, sou o André. <span class="serif">Respondo pelo número.</span></h2>
+      <p class="lead" data-rise>Comecei no comercial e no financeiro, passei por BI no varejo, na saúde, no jurídico e na indústria, e hoje lidero projetos de engenharia de dados e IA. Falo a língua da diretoria e a do time técnico, e traduzo uma na outra.</p>
+      <ul class="checklist" data-rise>
         <li>${icon('check')}Especialista em Ciência de Dados e IA pela PUCRS e bacharel em Administração</li>
-        <li>${icon('check')}Experiência com Databricks, Microsoft Fabric, Power BI, Azure e GCP</li>
-        <li>${icon('check')}Projetos em ambientes regulados: saúde, financeiro (BACEN) e dados sensíveis (LGPD)</li>
+        <li>${icon('check')}Databricks, Microsoft Fabric, Power BI, Azure e Google Cloud em produção</li>
+        <li>${icon('check')}Ambientes regulados: saúde, financeiro (BACEN) e dados sensíveis (LGPD)</li>
       </ul>
-      <a class="btn btn-ghost" href="/sobre/">Conheça minha trajetória ${icon('arrow')}</a>
+      <a class="btn btn-ghost" href="/sobre/" data-rise>Conhecer minha trajetória ${icon('arrow')}</a>
+    </div>
+    <div class="about-media">
+      <div class="about-portrait" data-zoom>${portrait({ sizes: '(max-width: 920px) 90vw, 520px' })}</div>
+      <div class="about-seal" data-rise>${brandEmbroidery({ sizes: '260px' })}</div>
     </div>
   </div>
 </section>
 
-<section class="section" aria-labelledby="faq-title">
+<!-- CENA 8 — Dúvidas -->
+<section class="scene section" data-theme="paper" aria-labelledby="faq-title">
   <div class="container">
     <div class="section-head center">
-      <span class="eyebrow">Dúvidas frequentes</span>
-      <h2 id="faq-title">Perguntas <span class="serif">frequentes</span></h2>
+      <span class="eyebrow" data-rise>Dúvidas frequentes</span>
+      <h2 id="faq-title" data-split>Antes de a gente <span class="serif">conversar.</span></h2>
     </div>
     ${faqHtml(homeFaq, 'center')}
   </div>
 </section>
-${ctaBand()}`;
+
+<!-- CENA 9 — Protagonista: ele se vira para você -->
+<section class="scene s-turn on-navy" id="conversar" data-theme="navy" aria-labelledby="turn-title">
+  <div class="seq-pin" data-seq="turn">
+    <img class="seq-poster" src="/assets/frames/escritorio-360/f${pad(turnFrames)}.webp" width="960" height="540" alt="André Machado no escritório, olhando para quem visita o site" loading="lazy" decoding="async" style="object-position:62% center">
+    <canvas class="seq-canvas" data-frames="/assets/frames/escritorio-360/f" data-count="${turnFrames}" data-fit="turn" aria-hidden="true"></canvas>
+    <div class="turn-shade" aria-hidden="true"></div>
+    <div class="turn-copy">
+      <ol class="turn-lines">
+        <li data-turn="0">Aqui não tem <em>call center.</em></li>
+        <li data-turn="1">Nem um time que você <em>nunca vai conhecer.</em></li>
+        <li data-turn="2">Tem uma mesa, um café e <em>tempo para entender o seu negócio.</em></li>
+      </ol>
+      <div class="turn-cta">
+        <h2 id="turn-title">Vamos conversar?</h2>
+        <p>Em 30 minutos, sem compromisso, eu indico o melhor caminho para o seu desafio de dados, mesmo que não seja comigo.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="${waLink()}" target="_blank" rel="noopener">${brand('whatsapp')}Chamar o André no WhatsApp</a>
+          <a class="btn btn-ghost" href="/contato/">Outras formas de contato</a>
+        </div>
+        <div class="turn-contact"><a href="tel:${site.phoneE164}">${site.phoneDisplay}</a><span>Porto Alegre · atendimento em todo o Brasil</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</div>`;
 
   return {
-    path, title, description, body, preloadPortrait: true, priority: 1.0, changefreq: 'weekly',
+    path, title, description, body, preloadPortrait: true, priority: 1.0, changefreq: 'weekly', home: true,
     graph: [webPage(path, title, description, 'WebPage', { primaryImageOfPage: abs('/og/default.png') }), faqLd(homeFaq, abs(path))],
   };
 }
