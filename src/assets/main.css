@@ -606,7 +606,8 @@ html:not(.motion) .preloader{display:none}
   .chapter-right{margin-left:0}
   .c-hero{align-items:flex-start;min-height:100svh;padding-top:max(36svh,250px);padding-bottom:72px}
   .c-hero .chapter-copy{background:none;padding-top:0}
-  .kinetic{font-size:clamp(3rem,15vw,4.6rem)}
+  .kinetic{font-size:clamp(2.6rem,13.2vw,4.4rem)}
+  .kinetic .kl{display:block;white-space:nowrap}
   .gl-hint{display:none!important}
   .c-noise{align-items:stretch;justify-content:flex-end;padding-bottom:64px}
   .chapter-center{text-align:left}

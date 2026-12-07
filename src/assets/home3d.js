@@ -39,14 +39,53 @@
     mouseAct = 1;
   }, { passive: true });
 
+  // Toque: o dedo faz o papel do mouse (letras, repulsão dos pontos e giro do cubo)
+  let lastTouch = -1e9, tiltX = 0, tiltY = 0, hasTilt = false;
+  const touchAt = (e) => {
+    const p = e.touches && e.touches[0]; if (!p) return;
+    mx = p.clientX; my = p.clientY;
+    nx = (p.clientX / innerWidth) * 2 - 1;
+    ny = -((p.clientY / innerHeight) * 2 - 1);
+    mouseAct = 1; lastTouch = performance.now();
+  };
+  window.addEventListener('touchstart', touchAt, { passive: true });
+  window.addEventListener('touchmove', touchAt, { passive: true });
+  // Inclinar o celular também gira o cubo (no iPhone, pede permissão no primeiro toque)
+  const onTilt = (e) => {
+    if (e.gamma == null) return;
+    hasTilt = true;
+    tiltX = clamp(e.gamma / 30, -1, 1);
+    tiltY = clamp((e.beta - 45) / 30, -1, 1);
+  };
+  if (!finePointer && 'DeviceOrientationEvent' in window) {
+    const D = window.DeviceOrientationEvent;
+    if (typeof D.requestPermission === 'function') {
+      window.addEventListener('touchend', function ask() {
+        window.removeEventListener('touchend', ask);
+        D.requestPermission().then((r) => { if (r === 'granted') window.addEventListener('deviceorientation', onTilt); }).catch(() => {});
+      });
+    } else window.addEventListener('deviceorientation', onTilt);
+  }
+  // Sem dedo na tela: um "cursor fantasma" passeia pelo título para a tipografia continuar viva
+  function ghost(now) {
+    if (finePointer || now - lastTouch < 1800 || !h1) return;
+    const r = h1.getBoundingClientRect();
+    const t = now / 1000;
+    mx = r.left + r.width * (0.5 + 0.48 * Math.sin(t * 0.7));
+    my = r.top + r.height * (0.5 + 0.42 * Math.sin(t * 1.1 + 1));
+    if (hasTilt) { nx = lerp(nx, tiltX, 0.08); ny = lerp(ny, -tiltY, 0.08); }
+    else { nx = Math.sin(t * 0.35) * 0.6; ny = Math.cos(t * 0.27) * 0.35; }
+  }
+
+  const SIG = finePointer ? 150 : 46, AMP = finePointer ? 520 : 420;
   function kineticTick() {
     if (!heroChars.length || scrollY > innerHeight * 1.2) return;
     for (const c of heroChars) {
       const r = c.el.getBoundingClientRect();
       const dx = r.left + r.width / 2 - mx;
       const dy = r.top + r.height / 2 - my;
-      const k = Math.exp(-(dx * dx + dy * dy) / (2 * 150 * 150));
-      c.tw = 340 + 520 * k;
+      const k = Math.exp(-(dx * dx + dy * dy) / (2 * SIG * SIG));
+      c.tw = 340 + AMP * k;
       c.ts = 100 - 100 * k;
       c.w = lerp(c.w, c.tw, 0.14);
       c.s = lerp(c.s, c.ts, 0.14);
@@ -449,6 +488,7 @@
   function frame(now) {
     requestAnimationFrame(frame);
     const t = (now - t0) / 1000;
+    ghost(now);
     kineticTick();
     if (cursor && finePointer) {
       cx = lerp(cx, mx, 0.22); cy = lerp(cy, my, 0.22);
@@ -473,7 +513,7 @@
 
     setPair(st.from, st.to);
     mouseAct *= 0.985;
-    mk = lerp(mk, finePointer ? mouseAct : 0, 0.06);
+    mk = lerp(mk, mouseAct, 0.06);
     // o cubo do início acompanha o cursor; as outras formas respiram devagar
     const follow = st.from === 0 && st.to === 0 ? 1 : 0.35;
     ry = lerp(ry, nx * 0.55 * follow + Math.sin(t * 0.18) * 0.12, 0.05);
