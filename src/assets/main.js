@@ -174,7 +174,9 @@
   // ---------- Sequência de frames num canvas ----------
   function frameSequence(canvas) {
     const count = Number(canvas.dataset.count);
-    const base = canvas.dataset.frames;
+    // celular em pé: usa a versão 9:16 do vídeo (quando existe), sem cortar o rosto
+    const portrait = !!canvas.dataset.framesPortrait && matchMedia('(orientation: portrait) and (max-width: 920px)').matches;
+    const base = portrait ? canvas.dataset.framesPortrait : canvas.dataset.frames;
     const fit = canvas.dataset.fit || 'cover';
     const pin = canvas.closest('[data-seq]');
     const ctx = canvas.getContext('2d');
@@ -234,7 +236,12 @@
       const ih = im.naturalHeight;
       let dw, dh, x, y;
       ctx.clearRect(0, 0, W, H);
-      if (fit === 'turn') {
+      if (fit === 'turn' && portrait) {
+        // 9:16 em tela cheia; leve zoom recorta a marca do gerador
+        const s = Math.max(W / iw, H / ih) * 1.06;
+        dw = iw * s; dh = ih * s;
+        x = (W - dw) / 2; y = (H - dh) * 0.25;
+      } else if (fit === 'turn') {
         const zoom = 1.07; // recorta a marca do gerador no canto do vídeo
         if (W > H * 0.95) {
           // desktop: altura cheia, André ancorado à direita, texto à esquerda

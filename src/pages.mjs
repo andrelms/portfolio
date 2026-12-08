@@ -297,8 +297,11 @@ export function homePage({ posts }) {
 <!-- 10 · CONVERSA — ele se vira para você -->
 <section class="scene s-turn on-navy" id="conversar" data-form="dust" data-dim="0" aria-labelledby="turn-title">
   <div class="seq-pin" data-seq="turn">
-    <img class="seq-poster" src="/assets/frames/escritorio-360/f${pad(turnFrames)}.webp" width="960" height="540" alt="André Machado no escritório, olhando para quem visita o site" loading="lazy" decoding="async" style="object-position:62% center">
-    <canvas class="seq-canvas" data-frames="/assets/frames/escritorio-360/f" data-count="${turnFrames}" data-fit="turn" aria-hidden="true"></canvas>
+    <picture>
+      <source media="(orientation: portrait) and (max-width: 920px)" srcset="/assets/frames/escritorio-360-9x16/f${pad(turnFrames)}.webp" width="540" height="960">
+      <img class="seq-poster" src="/assets/frames/escritorio-360/f${pad(turnFrames)}.webp" width="960" height="540" alt="André Machado no escritório, olhando para quem visita o site" loading="lazy" decoding="async" style="object-position:62% center">
+    </picture>
+    <canvas class="seq-canvas" data-frames="/assets/frames/escritorio-360/f" data-frames-portrait="/assets/frames/escritorio-360-9x16/f" data-count="${turnFrames}" data-fit="turn" aria-hidden="true"></canvas>
     <div class="turn-shade" aria-hidden="true"></div>
     <div class="turn-copy">
       <ol class="turn-lines">
